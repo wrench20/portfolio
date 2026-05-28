@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
@@ -12,39 +12,34 @@ import V2Experience from './components/scrapbook/Experience';
 import V2Contact from './components/scrapbook/Contact';
 import FloatingNowPlaying from './components/scrapbook/NowPlaying';
 import ScrapbookLoader from './components/scrapbook/Loader';
+import { useTheme } from './components/scrapbook/useTheme';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const ACCENT_OPTIONS_LIGHT = ['#3b82f6', '#cd237f', '#0ae448', '#ff8709', '#9d95ff'];
-const ACCENT_OPTIONS_DARK = ['#60a5fa', '#f472b6', '#34d399', '#fb923c', '#a78bfa'];
-
 export default function ScrapbookPortfolio() {
-  const [theme, setTheme] = useState<'light' | 'dark'>('light');
-  const [accent, setAccent] = useState('#3b82f6');
+  // mount theme hook so persistence/loading + CSS var sync runs on root page
+  useTheme();
 
-  // Read persisted preferences on mount
-  useEffect(() => {
-    const storedTheme = localStorage.getItem('sb-theme') as 'light' | 'dark' | null;
-    const storedAccent = localStorage.getItem('sb-accent');
-    if (storedTheme) setTheme(storedTheme);
-    if (storedAccent) setAccent(storedAccent);
-  }, []);
-
-  // Apply theme + accent to <html>
-  useEffect(() => {
-    const root = document.documentElement;
-    if (theme === 'dark') {
-      root.setAttribute('data-theme', 'dark');
-    } else {
-      root.removeAttribute('data-theme');
-    }
-    root.style.setProperty('--accent', accent);
-    localStorage.setItem('sb-theme', theme);
-    localStorage.setItem('sb-accent', accent);
-  }, [theme, accent]);
-
-  // GSAP scroll reveal animations
   useGSAP(() => {
+    // Hero polaroid parallax
+    const polaroid = document.querySelector('.hero-polaroid-wrap');
+    if (polaroid) {
+      gsap.to(polaroid, {
+        y: -80,
+        scrollTrigger: { trigger: '.sb-hero', start: 'top top', end: 'bottom top', scrub: 0.6 },
+      });
+    }
+
+    // Hero decoratives drift on scroll
+    gsap.utils.toArray<HTMLElement>('.hero-deco').forEach((el, i) => {
+      gsap.to(el, {
+        y: (i % 2 === 0 ? -60 : 40),
+        x: (i % 2 === 0 ? 20 : -20),
+        rotation: (i % 2 === 0 ? 8 : -8),
+        scrollTrigger: { trigger: '.sb-hero', start: 'top top', end: 'bottom top', scrub: 0.8 },
+      });
+    });
+
     // Section headings slide up
     gsap.utils.toArray<HTMLElement>('.sb-section h2').forEach((el) => {
       gsap.from(el, {
@@ -56,7 +51,7 @@ export default function ScrapbookPortfolio() {
       });
     });
 
-    // Chapter labels
+    // Chapter labels fade up
     gsap.utils.toArray<HTMLElement>('.sb-section .ff-mono').forEach((el) => {
       gsap.from(el, {
         y: 20,
@@ -67,27 +62,25 @@ export default function ScrapbookPortfolio() {
       });
     });
 
-    // Experience cards stagger in
+    // Experience cards
     gsap.utils.toArray<HTMLElement>('.exp-card').forEach((el, i) => {
       gsap.from(el, {
-        y: 50,
+        x: (i % 2 === 0 ? -80 : 80),
         opacity: 0,
-        rotation: 0,
-        duration: 0.6,
+        duration: 0.7,
         ease: 'power3.out',
-        delay: (i % 2) * 0.1,
         scrollTrigger: { trigger: el, start: 'top 88%' },
       });
     });
 
-    // Project grid items stagger
+    // Project grid items
     const projectItems = gsap.utils.toArray<HTMLElement>('.projects-grid > *');
     if (projectItems.length) {
       gsap.from(projectItems, {
-        y: 60,
+        y: 70,
         opacity: 0,
-        duration: 0.6,
-        stagger: 0.12,
+        duration: 0.7,
+        stagger: 0.14,
         ease: 'power3.out',
         scrollTrigger: { trigger: '.projects-grid', start: 'top 80%' },
       });
@@ -97,23 +90,24 @@ export default function ScrapbookPortfolio() {
     const noteItems = gsap.utils.toArray<HTMLElement>('.language-notes > *');
     if (noteItems.length) {
       gsap.from(noteItems, {
-        scale: 0.7,
+        scale: 0.6,
         opacity: 0,
-        duration: 0.5,
+        rotation: -10,
+        duration: 0.55,
         stagger: 0.12,
         ease: 'back.out(1.7)',
         scrollTrigger: { trigger: '.language-notes', start: 'top 85%' },
       });
     }
 
-    // Stack chips cascade
+    // Stack chips
     const chips = gsap.utils.toArray<HTMLElement>('.chip-pop');
     if (chips.length) {
       gsap.from(chips, {
-        scale: 0.6,
+        scale: 0.5,
         opacity: 0,
         duration: 0.4,
-        stagger: 0.03,
+        stagger: 0.025,
         ease: 'back.out(1.5)',
         scrollTrigger: { trigger: chips[0], start: 'top 85%' },
       });
@@ -131,15 +125,20 @@ export default function ScrapbookPortfolio() {
         scrollTrigger: { trigger: '.contact-grid', start: 'top 85%' },
       });
     }
-  });
 
-  const toggleTheme = () => {
-    const next = theme === 'light' ? 'dark' : 'light';
-    const accentOptions = next === 'dark' ? ACCENT_OPTIONS_DARK : ACCENT_OPTIONS_LIGHT;
-    const currentIdx = (theme === 'light' ? ACCENT_OPTIONS_LIGHT : ACCENT_OPTIONS_DARK).indexOf(accent);
-    setAccent(currentIdx >= 0 ? accentOptions[currentIdx] : accentOptions[0]);
-    setTheme(next);
-  };
+    // Event polaroids fade in
+    const events = gsap.utils.toArray<HTMLElement>('.event-polaroid');
+    if (events.length) {
+      gsap.from(events.slice(0, 6), {
+        y: 50,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.08,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: '.event-strip-bleed', start: 'top 90%' },
+      });
+    }
+  });
 
   return (
     <div
@@ -150,30 +149,6 @@ export default function ScrapbookPortfolio() {
       }}
     >
       <ScrapbookLoader />
-
-      {/* Theme toggle — fixed top-right */}
-      <button
-        onClick={toggleTheme}
-        aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-        className="ff-mono"
-        style={{
-          position: 'fixed',
-          top: 16,
-          right: 16,
-          zIndex: 200,
-          background: 'var(--card-bg)',
-          border: '2px solid var(--ink)',
-          color: 'var(--ink)',
-          padding: '6px 14px',
-          fontSize: 12,
-          letterSpacing: 1,
-          cursor: 'pointer',
-          borderRadius: 4,
-          boxShadow: '3px 3px 0 var(--accent)',
-        }}
-      >
-        {theme === 'light' ? '◑ dark' : '○ light'}
-      </button>
 
       <main id="main-content">
         <V2Hero />

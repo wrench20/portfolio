@@ -1,7 +1,7 @@
 'use client';
 
 import React, { CSSProperties } from 'react';
-import { TebiLogo, Tape, Sparkle, PostageStamp, SpiralBinding } from './primitives';
+import { TebiLogo, Sparkle, PostageStamp, SpiralBinding } from './primitives';
 import { PROFILE } from './data';
 
 function Footer() {

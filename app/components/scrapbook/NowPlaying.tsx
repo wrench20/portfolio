@@ -1,15 +1,30 @@
 'use client';
 
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Tape, NowPlaying } from './primitives';
 
 export default function FloatingNowPlaying() {
   const [open, setOpen] = useState(true);
 
   return (
-    <div className="now-playing-widget">
+    <motion.div
+      className="now-playing-widget"
+      initial={{ y: 100, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ delay: 1.6, duration: 0.6, ease: 'backOut' }}
+    >
+      <AnimatePresence mode="wait">
       {open ? (
-        <div className="anim-wobble" style={{ '--rot': '-3deg', transform: 'rotate(-3deg)' } as React.CSSProperties}>
+        <motion.div
+          key="card"
+          initial={{ scale: 0.8, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          exit={{ scale: 0.8, opacity: 0 }}
+          transition={{ duration: 0.25 }}
+          className="anim-wobble"
+          style={{ '--rot': '-3deg', transform: 'rotate(-3deg)' } as React.CSSProperties}
+        >
           <div
             style={{
               background: 'var(--card-bg)',
@@ -53,9 +68,16 @@ export default function FloatingNowPlaying() {
               ×
             </button>
           </div>
-        </div>
+        </motion.div>
       ) : (
-        <button
+        <motion.button
+          key="btn"
+          initial={{ scale: 0, rotate: -90 }}
+          animate={{ scale: 1, rotate: 0 }}
+          exit={{ scale: 0, rotate: 90 }}
+          transition={{ duration: 0.25 }}
+          whileHover={{ scale: 1.08 }}
+          whileTap={{ scale: 0.95 }}
           onClick={() => setOpen(true)}
           aria-label="Show now playing"
           className="anim-breathe"
@@ -83,8 +105,9 @@ export default function FloatingNowPlaying() {
             style={{ position: 'absolute', inset: -4, borderRadius: '50%', background: 'var(--accent)', opacity: 0.3 }}
             aria-hidden="true"
           />
-        </button>
+        </motion.button>
       )}
-    </div>
+      </AnimatePresence>
+    </motion.div>
   );
 }

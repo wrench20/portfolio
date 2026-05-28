@@ -1,9 +1,10 @@
 'use client';
 
-import React, { CSSProperties, useState, useRef } from 'react';
+import React, { CSSProperties, useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
+import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import {
   TebiLogo,
   Squiggle,
@@ -15,6 +16,7 @@ import {
   SpiralBinding,
 } from './primitives';
 import { PROFILE } from './data';
+import { useTheme } from './useTheme';
 
 const NAV_ITEMS = [
   { label: 'home', href: '#hero' },
@@ -23,6 +25,31 @@ const NAV_ITEMS = [
   { label: 'stack', href: '#stack' },
   { label: 'hire', href: '#contact' },
 ];
+
+function ThemeToggle() {
+  const { theme, toggleTheme } = useTheme();
+  return (
+    <button
+      onClick={toggleTheme}
+      aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+      className="ff-mono sb-theme-toggle"
+    >
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={theme}
+          initial={{ rotate: -90, opacity: 0 }}
+          animate={{ rotate: 0, opacity: 1 }}
+          exit={{ rotate: 90, opacity: 0 }}
+          transition={{ duration: 0.25 }}
+          style={{ display: 'inline-block' }}
+        >
+          {theme === 'light' ? '◑' : '○'}
+        </motion.span>
+      </AnimatePresence>
+      <span>{theme === 'light' ? 'dark' : 'light'}</span>
+    </button>
+  );
+}
 
 function V2Nav() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -35,18 +62,33 @@ function V2Nav() {
         .timeline({ paused: true })
         .fromTo(
           '.sb-mobile-nav',
-          { clipPath: 'circle(0% at calc(100% - 28px) 20px)', autoAlpha: 0 },
-          { clipPath: 'circle(150% at calc(100% - 28px) 20px)', autoAlpha: 1, duration: 0.5, ease: 'power3.inOut' }
+          { clipPath: 'circle(0% at calc(100% - 36px) 36px)', autoAlpha: 0 },
+          { clipPath: 'circle(160% at calc(100% - 36px) 36px)', autoAlpha: 1, duration: 0.6, ease: 'power3.inOut' }
         )
         .fromTo(
           '.sb-mobile-nav a',
-          { y: 20, opacity: 0 },
-          { y: 0, opacity: 1, stagger: 0.06, duration: 0.35, ease: 'back.out(1.7)' },
-          '-=0.25'
+          { y: 50, opacity: 0 },
+          { y: 0, opacity: 1, stagger: 0.07, duration: 0.5, ease: 'back.out(1.7)' },
+          '-=0.35'
+        )
+        .fromTo(
+          '.sb-mobile-deco',
+          { scale: 0, opacity: 0, rotate: -20 },
+          { scale: 1, opacity: 1, rotate: 0, stagger: 0.08, duration: 0.4, ease: 'back.out(2)' },
+          '-=0.4'
         );
     },
     { scope: navRef }
   );
+
+  // Lock body scroll while menu is open
+  useEffect(() => {
+    if (menuOpen) document.body.style.overflow = 'hidden';
+    else document.body.style.overflow = '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [menuOpen]);
 
   const toggle = () => {
     const next = !menuOpen;
@@ -63,7 +105,12 @@ function V2Nav() {
   return (
     <div ref={navRef} className="sb-nav" style={{ position: 'relative' }}>
       {/* logo + wordmark */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+      <motion.div
+        initial={{ opacity: 0, y: -12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: 'easeOut' }}
+        style={{ display: 'flex', alignItems: 'center', gap: 16 }}
+      >
         <div
           className="anim-logo-glow"
           style={{
@@ -84,15 +131,19 @@ function V2Nav() {
             scrapbook
           </p>
         </div>
-      </div>
+      </motion.div>
 
-      {/* desktop nav links */}
+      {/* desktop nav links + theme toggle */}
       <nav aria-label="Site navigation" className="sb-nav-links">
         {NAV_ITEMS.map(({ label, href }, i) => (
-          <a
+          <motion.a
             key={label}
             href={href}
             className="ff-achiko"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3 + i * 0.05, duration: 0.35 }}
+            whileHover={{ y: -2, color: 'var(--accent)' }}
             style={{
               fontSize: 24,
               color: i === 0 ? 'var(--accent)' : 'var(--ink)',
@@ -103,8 +154,9 @@ function V2Nav() {
           >
             {label}
             {i === 0 && <RoughUnderline />}
-          </a>
+          </motion.a>
         ))}
+        <ThemeToggle />
       </nav>
 
       {/* mobile hamburger */}
@@ -117,11 +169,45 @@ function V2Nav() {
         {menuOpen ? '✕' : '☰'}
       </button>
 
-      {/* mobile dropdown */}
-      <nav
-        aria-label="Mobile navigation"
-        className={`sb-mobile-nav${menuOpen ? ' open' : ''}`}
-      >
+      {/* mobile fullscreen overlay */}
+      <nav aria-label="Mobile navigation" className="sb-mobile-nav">
+        <button
+          className="sb-mobile-close"
+          aria-label="Close menu"
+          onClick={closeMenu}
+        >
+          ✕
+        </button>
+
+        <Sparkle
+          size={36}
+          color="var(--accent)"
+          className="sb-mobile-deco"
+          style={{ top: '14%', left: '12%' }}
+          delay={0.2}
+        />
+        <Doodle
+          kind="heart"
+          size={42}
+          color="var(--accent-2)"
+          className="sb-mobile-deco"
+          style={{ top: '18%', right: '14%', transform: 'rotate(-12deg)' }}
+        />
+        <Doodle
+          kind="spiral"
+          size={48}
+          color="var(--accent)"
+          className="sb-mobile-deco"
+          style={{ bottom: '14%', left: '10%', transform: 'rotate(15deg)' }}
+        />
+        <Sparkle
+          size={28}
+          color="#0ae448"
+          className="sb-mobile-deco"
+          style={{ bottom: '20%', right: '16%' }}
+          delay={0.6}
+        />
+
         {NAV_ITEMS.map(({ label, href }, i) => (
           <a
             key={label}
@@ -132,17 +218,128 @@ function V2Nav() {
             {label}
           </a>
         ))}
+
+        <div className="sb-mobile-deco" style={{ bottom: 36, left: 0, right: 0, position: 'absolute', textAlign: 'center' }}>
+          <ThemeToggle />
+        </div>
       </nav>
     </div>
   );
 }
 
-export default function V2Hero() {
+function AnimatedName({ text, color, fontSize, style, delay = 0 }: {
+  text: string;
+  color: string;
+  fontSize: string;
+  style?: CSSProperties;
+  delay?: number;
+}) {
   return (
-    <section
-      id="hero"
-      className="paper-grain sb-hero"
+    <h1
+      className="ff-achiko"
+      style={{
+        fontSize,
+        margin: 0,
+        color,
+        lineHeight: 0.95,
+        letterSpacing: -2,
+        perspective: 600,
+        ...style,
+      }}
     >
+      {text.split('').map((c, i) => (
+        <motion.span
+          key={i}
+          initial={{ y: 90, opacity: 0, rotateX: -90 }}
+          animate={{ y: 0, opacity: 1, rotateX: 0 }}
+          transition={{
+            delay: delay + i * 0.06,
+            duration: 0.7,
+            ease: [0.2, 0.9, 0.3, 1.2],
+          }}
+          style={{ display: 'inline-block', transformOrigin: '50% 50% -30px' }}
+        >
+          {c === ' ' ? ' ' : c}
+        </motion.span>
+      ))}
+    </h1>
+  );
+}
+
+function MagneticSayHi() {
+  const ref = useRef<HTMLAnchorElement>(null);
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const sx = useSpring(x, { stiffness: 200, damping: 18 });
+  const sy = useSpring(y, { stiffness: 200, damping: 18 });
+
+  const onMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const el = ref.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    x.set(((e.clientX - r.left) / r.width - 0.5) * 18);
+    y.set(((e.clientY - r.top) / r.height - 0.5) * 18);
+  };
+  const onLeave = () => {
+    x.set(0);
+    y.set(0);
+  };
+
+  return (
+    <motion.a
+      ref={ref}
+      href="#contact"
+      className="ff-achiko"
+      onMouseMove={onMove}
+      onMouseLeave={onLeave}
+      style={{
+        x: sx,
+        y: sy,
+        background: 'var(--ink)',
+        color: 'var(--card-bg)',
+        padding: '12px 26px 14px',
+        borderRadius: 999,
+        fontSize: 26,
+        textDecoration: 'none',
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: 8,
+        boxShadow: '4px 4px 0 var(--accent)',
+        cursor: 'pointer',
+      }}
+      whileHover={{ boxShadow: '7px 7px 0 var(--accent)' }}
+    >
+      say hi
+      <motion.span
+        style={{ display: 'inline-block' }}
+        animate={{ rotate: [-15, -5, -15] }}
+        transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+      >
+        →
+      </motion.span>
+    </motion.a>
+  );
+}
+
+export default function V2Hero() {
+  // tilt for polaroid
+  const tiltX = useMotionValue(0);
+  const tiltY = useMotionValue(0);
+  const rotX = useSpring(useTransform(tiltY, [-1, 1], [8, -8]), { stiffness: 120, damping: 14 });
+  const rotY = useSpring(useTransform(tiltX, [-1, 1], [-8, 8]), { stiffness: 120, damping: 14 });
+
+  const handleTilt = (e: React.MouseEvent<HTMLDivElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    tiltX.set(((e.clientX - r.left) / r.width - 0.5) * 2);
+    tiltY.set(((e.clientY - r.top) / r.height - 0.5) * 2);
+  };
+  const resetTilt = () => {
+    tiltX.set(0);
+    tiltY.set(0);
+  };
+
+  return (
+    <section id="hero" className="paper-grain sb-hero">
       <SpiralBinding />
       <V2Nav />
 
@@ -154,10 +351,20 @@ export default function V2Hero() {
       <Doodle kind="heart" size={32} color="var(--accent-2)" className="hero-deco" style={{ top: 520, right: 360, transform: 'rotate(-15deg)' }} />
 
       <div className="hero-grid">
-        {/* profile polaroid */}
-        <div
-          className="hero-polaroid-wrap anim-wobble"
-          style={{ '--rot': '-4deg', transform: 'rotate(-4deg)' } as CSSProperties}
+        {/* profile polaroid with tilt */}
+        <motion.div
+          className="hero-polaroid-wrap"
+          onMouseMove={handleTilt}
+          onMouseLeave={resetTilt}
+          initial={{ opacity: 0, scale: 0.85, rotate: -10 }}
+          animate={{ opacity: 1, scale: 1, rotate: -4 }}
+          transition={{ duration: 0.8, ease: [0.2, 0.9, 0.3, 1.2], delay: 0.1 }}
+          style={{
+            '--rot': '-4deg',
+            rotateX: rotX,
+            rotateY: rotY,
+            transformPerspective: 800,
+          } as CSSProperties}
         >
           <Tape width={120} height={32} rotate={6} style={{ position: 'absolute', top: -16, left: 60, zIndex: 3 }} animate />
           <Tape
@@ -194,84 +401,104 @@ export default function V2Hero() {
             </p>
           </div>
 
-          <div
-            className="anim-drift"
-            style={
-              {
-                '--rot': '15deg',
-                position: 'absolute',
-                bottom: -20,
-                right: -28,
-                transform: 'rotate(15deg)',
-                background: 'var(--accent)',
-                padding: '8px 14px',
-                border: '3px solid var(--ink)',
-                boxShadow: '3px 3px 0 var(--ink)',
-                zIndex: 5,
-              } as CSSProperties
-            }
+          <motion.div
+            initial={{ scale: 0, rotate: 30 }}
+            animate={{ scale: 1, rotate: 15 }}
+            transition={{ delay: 0.7, duration: 0.5, ease: 'backOut' }}
+            style={{
+              '--rot': '15deg',
+              position: 'absolute',
+              bottom: -20,
+              right: -28,
+              background: 'var(--accent)',
+              padding: '8px 14px',
+              border: '3px solid var(--ink)',
+              boxShadow: '3px 3px 0 var(--ink)',
+              zIndex: 5,
+            } as CSSProperties}
           >
             <p className="ff-achiko" style={{ fontSize: 22, margin: 0, color: 'var(--card-bg)', lineHeight: 0.9 }}>
               est. cameroon
             </p>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
         {/* name block */}
         <div style={{ position: 'relative' }}>
-          <p
-            className="ff-achiko anim-rise"
-            style={{ '--rot': '-2deg', fontSize: 'var(--fs-hey)', margin: 0, color: 'var(--ink)', transform: 'rotate(-2deg)' } as CSSProperties}
+          <motion.p
+            className="ff-achiko"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            style={{ fontSize: 'var(--fs-hey)', margin: 0, color: 'var(--ink)', transform: 'rotate(-2deg)' }}
           >
             hey hey,
-          </p>
-          <p
-            className="ff-achiko anim-rise"
-            style={{ fontSize: 'var(--fs-hey)', margin: '4px 0 -10px', color: 'var(--ink)', animationDelay: '0.1s' }}
+          </motion.p>
+          <motion.p
+            className="ff-achiko"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            style={{ fontSize: 'var(--fs-hey)', margin: '4px 0 -10px', color: 'var(--ink)' }}
           >
             i&apos;m
-          </p>
+          </motion.p>
+
+          <AnimatedName text="Tebi" color="var(--accent)" fontSize="var(--fs-name-tebi)" delay={0.2} />
+
           <h1
-            className="ff-achiko anim-rise"
-            style={{ fontSize: 'var(--fs-name-tebi)', margin: 0, color: 'var(--accent)', lineHeight: 0.92, letterSpacing: -2, animationDelay: '0.2s' }}
-          >
-            Tebi
-          </h1>
-          <h1
-            className="ff-achiko anim-rise"
+            className="ff-achiko"
             style={{
               fontSize: 'var(--fs-name-njeik)',
               margin: '-12px 0 24px',
               color: 'var(--ink)',
               lineHeight: 0.95,
               paddingLeft: 'clamp(0px, 6vw, 80px)',
-              animationDelay: '0.3s',
+              perspective: 600,
             }}
           >
-            Njeik{' '}
-            <span
-              style={{ fontSize: 60, color: 'var(--accent)', display: 'inline-block' }}
+            {'Njeik'.split('').map((c, i) => (
+              <motion.span
+                key={i}
+                initial={{ y: 90, opacity: 0, rotateX: -90 }}
+                animate={{ y: 0, opacity: 1, rotateX: 0 }}
+                transition={{
+                  delay: 0.5 + i * 0.06,
+                  duration: 0.7,
+                  ease: [0.2, 0.9, 0.3, 1.2],
+                }}
+                style={{ display: 'inline-block', transformOrigin: '50% 50% -30px' }}
+              >
+                {c}
+              </motion.span>
+            ))}
+            <motion.span
+              initial={{ scale: 0, rotate: -180 }}
+              animate={{ scale: 1, rotate: 0 }}
+              transition={{ delay: 0.9, duration: 0.5, ease: 'backOut' }}
+              style={{ fontSize: 60, color: 'var(--accent)', display: 'inline-block', marginLeft: 12 }}
               className="anim-spin-slow"
               aria-hidden="true"
             >
               +
-            </span>
+            </motion.span>
           </h1>
 
-          <p
-            className="anim-rise"
+          <motion.p
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 1.1 }}
             style={{
               fontSize: 'var(--fs-blurb)',
               color: 'var(--ink-soft)',
               maxWidth: 480,
               lineHeight: 1.4,
               margin: '0 0 20px',
-              animationDelay: '0.5s',
               fontFamily: '"Caveat", "Lato", sans-serif',
             }}
           >
             full-stack dev from Cameroon. I build web apps, mobile apps, and ERP customizations — and I have an unreasonable amount of fun doing it.
-          </p>
+          </motion.p>
 
           <Squiggle
             d="M4 12 Q 24 -2 48 12 T 92 10"
@@ -281,49 +508,23 @@ export default function V2Hero() {
             animate
           />
 
-          <div
-            className="anim-rise"
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 1.3 }}
             style={{
               display: 'flex',
               gap: 16,
               marginTop: 20,
               alignItems: 'center',
               flexWrap: 'wrap',
-              animationDelay: '0.6s',
             }}
           >
-            <a
-              href="#contact"
-              className="ff-achiko"
-              style={{
-                background: 'var(--ink)',
-                color: 'var(--card-bg)',
-                padding: '12px 26px 14px',
-                borderRadius: 999,
-                fontSize: 26,
-                textDecoration: 'none',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 8,
-                boxShadow: '4px 4px 0 var(--accent)',
-                transition: 'transform .2s, box-shadow .2s',
-                cursor: 'pointer',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translate(-2px,-2px)';
-                e.currentTarget.style.boxShadow = '6px 6px 0 var(--accent)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = 'translate(0,0)';
-                e.currentTarget.style.boxShadow = '4px 4px 0 var(--accent)';
-              }}
-            >
-              say hi
-              <span style={{ display: 'inline-block', transform: 'rotate(-15deg)' }}>→</span>
-            </a>
-            <a
+            <MagneticSayHi />
+            <motion.a
               href="/resume.pdf"
               className="ff-achiko"
+              whileHover={{ x: 4 }}
               style={{
                 color: 'var(--ink)',
                 padding: '10px 4px',
@@ -335,15 +536,18 @@ export default function V2Hero() {
               }}
             >
               grab my resume.pdf
-            </a>
-          </div>
+            </motion.a>
+          </motion.div>
         </div>
       </div>
 
       {/* open-to-work badge */}
-      <div
+      <motion.div
         className="anim-bob otw-badge"
-        style={{ '--rot': '12deg', transform: 'rotate(12deg)' } as CSSProperties}
+        initial={{ scale: 0, rotate: 60 }}
+        animate={{ scale: 1, rotate: 12 }}
+        transition={{ delay: 1.4, duration: 0.6, ease: 'backOut' }}
+        style={{ '--rot': '12deg' } as CSSProperties}
         aria-label="Open to work"
       >
         <div
@@ -370,7 +574,7 @@ export default function V2Hero() {
             style={{ position: 'absolute', inset: -8, borderRadius: '50%', border: '2px dashed var(--ink-on-card)' }}
           />
         </div>
-      </div>
+      </motion.div>
 
       {/* hand-drawn arrow */}
       <div className="hero-deco" style={{ position: 'absolute', top: 350, left: 380 }}>

@@ -24,22 +24,35 @@ export default function V2Experience() {
       </h2>
 
       <div style={{ position: 'relative', maxWidth: 1000 }}>
-        {/* squiggly timeline path */}
-        <svg
-          viewBox="0 0 1000 800"
-          preserveAspectRatio="none"
-          style={{ position: 'absolute', top: 30, left: 0, width: '100%', height: '100%', zIndex: 0 }}
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            className="anim-march"
-            d="M 30 30 Q 200 40 230 180 T 760 360 T 230 560 T 760 740"
-            stroke="var(--accent)"
-            strokeWidth="3"
-            strokeLinecap="round"
-          />
-        </svg>
+        {/* squiggly timeline path — dynamically sized to card count */}
+        {(() => {
+          const count = EXPERIENCE.length;
+          const rowH = 280;
+          const totalH = count * rowH + 60;
+          const segments = EXPERIENCE.map((_, i) => {
+            const y = 80 + i * rowH;
+            const x = i % 2 === 0 ? 230 : 760;
+            if (i === 0) return `M 30 30 Q 100 ${y - 60} ${x} ${y}`;
+            return `T ${x} ${y}`;
+          }).join(' ');
+          return (
+            <svg
+              viewBox={`0 0 1000 ${totalH}`}
+              preserveAspectRatio="none"
+              style={{ position: 'absolute', top: 30, left: 0, width: '100%', height: totalH, zIndex: 0 }}
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                className="anim-march"
+                d={segments}
+                stroke="var(--accent)"
+                strokeWidth="3"
+                strokeLinecap="round"
+              />
+            </svg>
+          );
+        })()}
 
         {EXPERIENCE.map((e, i) => {
           const isLeft = i % 2 === 0;
