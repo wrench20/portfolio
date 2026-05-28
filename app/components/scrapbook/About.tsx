@@ -116,19 +116,7 @@ function EventStrip() {
         </p>
       </div>
 
-      <div
-        style={{
-          position: 'relative',
-          marginLeft: -160,
-          marginRight: -100,
-          marginTop: 6,
-          overflow: 'hidden',
-          maskImage:
-            'linear-gradient(to right, transparent 0, #000 60px, #000 calc(100% - 60px), transparent 100%)',
-          WebkitMaskImage:
-            'linear-gradient(to right, transparent 0, #000 60px, #000 calc(100% - 60px), transparent 100%)',
-        }}
-      >
+      <div className="event-strip-bleed">
         <div className="event-marquee">
           {doubled.map((p, i) => (
             <EventPolaroid
@@ -149,8 +137,8 @@ export default function V2About() {
   return (
     <section
       id="about"
-      className="paper-grain"
-      style={{ position: 'relative', minHeight: 680, padding: '90px 100px 50px 160px', overflow: 'hidden' }}
+      className="paper-grain sb-section"
+      style={{ minHeight: 680 }}
     >
       <SpiralBinding />
 
@@ -162,7 +150,7 @@ export default function V2About() {
       </p>
       <h2
         className="ff-achiko"
-        style={{ fontSize: 110, margin: '8px 0 50px', color: 'var(--ink)', position: 'relative', display: 'inline-block' }}
+        style={{ fontSize: 'var(--fs-section-heading)', margin: '8px 0 50px', color: 'var(--ink)', position: 'relative', display: 'inline-block' }}
       >
         a little about
         <span style={{ color: 'var(--accent)' }}> me</span>
@@ -219,7 +207,7 @@ export default function V2About() {
       </div>
 
       {/* language sticky notes */}
-      <div style={{ display: 'flex', gap: 24, marginTop: 50, flexWrap: 'wrap' }}>
+      <div className="language-notes">
         {[
           { v: 'English', sub: 'native', color: '#FEC5FB', rot: -3 },
           { v: 'French', sub: 'fluent', color: '#abff84', rot: 4 },

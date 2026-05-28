@@ -10,15 +10,15 @@ export default function V2Stack() {
   return (
     <section
       id="stack"
-      className="paper-grain"
-      style={{ position: 'relative', minHeight: 920, padding: '100px 100px 120px 160px', overflow: 'hidden' }}
+      className="paper-grain sb-section"
+      style={{ minHeight: 920 }}
     >
       <SpiralBinding />
 
       <p className="ff-mono" style={{ fontSize: 12, letterSpacing: 3, color: 'var(--ink-faint)', margin: 0 }}>
         ~~ chapter 03 ~~
       </p>
-      <h2 className="ff-achiko" style={{ fontSize: 110, margin: '8px 0 12px', color: 'var(--ink)' }}>
+      <h2 className="ff-achiko" style={{ fontSize: 'var(--fs-section-heading)', margin: '8px 0 12px', color: 'var(--ink)' }}>
         my <span style={{ color: 'var(--accent)' }}>toolbox</span>
       </h2>
       <p

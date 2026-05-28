@@ -10,15 +10,15 @@ export default function V2Experience() {
   return (
     <section
       id="experience"
-      className="paper-grain"
-      style={{ position: 'relative', minHeight: 1000, padding: '100px 100px 100px 160px', overflow: 'hidden' }}
+      className="paper-grain sb-section"
+      style={{ minHeight: 1000 }}
     >
       <SpiralBinding />
 
       <p className="ff-mono" style={{ fontSize: 12, letterSpacing: 3, color: 'var(--ink-faint)', margin: 0 }}>
         ~~ chapter 04 ~~
       </p>
-      <h2 className="ff-achiko" style={{ fontSize: 110, margin: '8px 0 50px', color: 'var(--ink)' }}>
+      <h2 className="ff-achiko" style={{ fontSize: 'var(--fs-section-heading)', margin: '8px 0 50px', color: 'var(--ink)' }}>
         a <span style={{ color: 'var(--accent)' }}>timeline</span>, kinda
       </h2>
 
@@ -54,12 +54,11 @@ export default function V2Experience() {
               }}
             >
               <div
-                className="anim-wobble"
+                className="anim-wobble exp-card"
                 style={
                   {
                     '--rot': `${ROTATIONS[i]}deg`,
                     animationDelay: `${i * 0.5}s`,
-                    width: 460,
                     background: 'var(--card-bg)',
                     border: '2px solid var(--ink)',
                     padding: '22px 24px',

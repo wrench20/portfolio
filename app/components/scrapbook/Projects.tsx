@@ -16,8 +16,8 @@ export default function V2Projects() {
   return (
     <section
       id="work"
-      className="paper-grain"
-      style={{ position: 'relative', minHeight: 1380, padding: '100px 100px 100px 160px', overflow: 'hidden' }}
+      className="paper-grain sb-section"
+      style={{ minHeight: 1380 }}
     >
       <SpiralBinding />
 
@@ -27,22 +27,14 @@ export default function V2Projects() {
       <p className="ff-mono" style={{ fontSize: 12, letterSpacing: 3, color: 'var(--ink-faint)', margin: 0 }}>
         ~~ chapter 02 ~~
       </p>
-      <h2 className="ff-achiko" style={{ fontSize: 110, margin: '8px 0 30px', color: 'var(--ink)' }}>
+      <h2 className="ff-achiko" style={{ fontSize: 'var(--fs-section-heading)', margin: '8px 0 30px', color: 'var(--ink)' }}>
         things i&apos;ve <span style={{ color: 'var(--accent)' }}>made</span>
       </h2>
       <p className="ff-achiko" style={{ fontSize: 26, color: 'var(--ink-muted)', margin: '0 0 50px' }}>
         ↳ pinned-up like postcards
       </p>
 
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(2, 1fr)',
-          gap: 60,
-          columnGap: 80,
-          maxWidth: 1100,
-        }}
-      >
+      <div className="projects-grid">
         {PROJECTS.map((p, i) => (
           <div
             key={p.n}

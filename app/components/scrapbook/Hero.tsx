@@ -17,18 +17,7 @@ import { PROFILE } from './data';
 function V2Nav() {
   const navItems = ['home', 'about', 'work', 'stack', 'hire'];
   return (
-    <div
-      style={{
-        position: 'absolute',
-        top: 24,
-        left: 100,
-        right: 56,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        zIndex: 20,
-      }}
-    >
+    <div className="sb-nav">
       <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
         <div
           className="anim-logo-glow"
@@ -51,7 +40,7 @@ function V2Nav() {
           </p>
         </div>
       </div>
-      <nav aria-label="Site navigation" style={{ display: 'flex', gap: 28, alignItems: 'center' }}>
+      <nav aria-label="Site navigation" className="sb-nav-links">
         {navItems.map((n, i) => (
           <a
             key={n}
@@ -78,41 +67,23 @@ export default function V2Hero() {
   return (
     <section
       id="hero"
-      className="paper-grain"
-      style={{ position: 'relative', padding: '120px 100px 40px 160px', overflow: 'hidden' }}
+      className="paper-grain sb-hero"
     >
       <SpiralBinding />
       <V2Nav />
 
       {/* ambient floaters */}
-      <Sparkle size={28} color="var(--accent)" style={{ position: 'absolute', top: 180, left: 200 }} delay={0} />
-      <Sparkle size={20} color="var(--accent-2)" style={{ position: 'absolute', top: 320, right: 220 }} delay={0.7} />
-      <Sparkle size={16} color="#0ae448" style={{ position: 'absolute', top: 600, left: 130 }} delay={1.4} />
-      <Doodle kind="spiral" size={36} color="var(--accent)" style={{ position: 'absolute', top: 240, left: 580, transform: 'rotate(20deg)' }} />
-      <Doodle kind="heart" size={32} color="var(--accent-2)" style={{ position: 'absolute', top: 520, right: 360, transform: 'rotate(-15deg)' }} />
+      <Sparkle size={28} color="var(--accent)" className="hero-deco" style={{ top: 180, left: 200 }} delay={0} />
+      <Sparkle size={20} color="var(--accent-2)" className="hero-deco" style={{ top: 320, right: 220 }} delay={0.7} />
+      <Sparkle size={16} color="#0ae448" className="hero-deco" style={{ top: 600, left: 130 }} delay={1.4} />
+      <Doodle kind="spiral" size={36} color="var(--accent)" className="hero-deco" style={{ top: 240, left: 580, transform: 'rotate(20deg)' }} />
+      <Doodle kind="heart" size={32} color="var(--accent-2)" className="hero-deco" style={{ top: 520, right: 360, transform: 'rotate(-15deg)' }} />
 
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: '1fr 1fr',
-          gap: 80,
-          alignItems: 'center',
-          marginTop: 60,
-        }}
-      >
+      <div className="hero-grid">
         {/* profile polaroid */}
         <div
-          className="anim-wobble"
-          style={
-            {
-              '--rot': '-4deg',
-              position: 'relative',
-              width: 460,
-              height: 540,
-              justifySelf: 'center',
-              transform: 'rotate(-4deg)',
-            } as CSSProperties
-          }
+          className="hero-polaroid-wrap anim-wobble"
+          style={{ '--rot': '-4deg', transform: 'rotate(-4deg)' } as CSSProperties}
         >
           <Tape width={120} height={32} rotate={6} style={{ position: 'absolute', top: -16, left: 60, zIndex: 3 }} animate />
           <Tape
@@ -137,7 +108,8 @@ export default function V2Hero() {
               alt={PROFILE.name}
               width={424}
               height={400}
-              style={{ width: '100%', height: 400, objectFit: 'cover', display: 'block', filter: 'saturate(0.9) contrast(1.05)' }}
+              className="hero-polaroid-img"
+              style={{ filter: 'saturate(0.9) contrast(1.05)' }}
               priority
             />
             <p
@@ -175,30 +147,30 @@ export default function V2Hero() {
         <div style={{ position: 'relative' }}>
           <p
             className="ff-achiko anim-rise"
-            style={{ '--rot': '-2deg', fontSize: 42, margin: 0, color: 'var(--ink)', transform: 'rotate(-2deg)' } as CSSProperties}
+            style={{ '--rot': '-2deg', fontSize: 'var(--fs-hey)', margin: 0, color: 'var(--ink)', transform: 'rotate(-2deg)' } as CSSProperties}
           >
             hey hey,
           </p>
           <p
             className="ff-achiko anim-rise"
-            style={{ fontSize: 42, margin: '4px 0 -10px', color: 'var(--ink)', animationDelay: '0.1s' }}
+            style={{ fontSize: 'var(--fs-hey)', margin: '4px 0 -10px', color: 'var(--ink)', animationDelay: '0.1s' }}
           >
             i&apos;m
           </p>
           <h1
             className="ff-achiko anim-rise"
-            style={{ fontSize: 180, margin: 0, color: 'var(--accent)', lineHeight: 0.92, letterSpacing: -2, animationDelay: '0.2s' }}
+            style={{ fontSize: 'var(--fs-name-tebi)', margin: 0, color: 'var(--accent)', lineHeight: 0.92, letterSpacing: -2, animationDelay: '0.2s' }}
           >
             Tebi
           </h1>
           <h1
             className="ff-achiko anim-rise"
             style={{
-              fontSize: 130,
+              fontSize: 'var(--fs-name-njeik)',
               margin: '-12px 0 24px',
               color: 'var(--ink)',
               lineHeight: 0.95,
-              paddingLeft: 80,
+              paddingLeft: 'clamp(0px, 6vw, 80px)',
               animationDelay: '0.3s',
             }}
           >
@@ -215,7 +187,7 @@ export default function V2Hero() {
           <p
             className="anim-rise"
             style={{
-              fontSize: 26,
+              fontSize: 'var(--fs-blurb)',
               color: 'var(--ink-soft)',
               maxWidth: 480,
               lineHeight: 1.4,
@@ -296,22 +268,13 @@ export default function V2Hero() {
 
       {/* open-to-work badge */}
       <div
-        className="anim-bob"
-        style={
-          {
-            '--rot': '12deg',
-            position: 'absolute',
-            top: 220,
-            right: 40,
-            transform: 'rotate(12deg)',
-          } as CSSProperties
-        }
+        className="anim-bob otw-badge"
+        style={{ '--rot': '12deg', transform: 'rotate(12deg)' } as CSSProperties}
         aria-label="Open to work"
       >
         <div
+          className="otw-badge-inner"
           style={{
-            width: 140,
-            height: 140,
             borderRadius: '50%',
             background: '#0ae448',
             display: 'grid',
@@ -336,29 +299,31 @@ export default function V2Hero() {
       </div>
 
       {/* hand-drawn arrow */}
-      <svg
-        viewBox="0 0 200 100"
-        style={{ position: 'absolute', top: 350, left: 380, width: 140, height: 80, overflow: 'visible' }}
-        fill="none"
-        aria-hidden="true"
-      >
-        <path
-          className="anim-draw-slow"
-          d="M10 50 Q 60 10 120 50 T 180 60"
-          stroke="var(--accent-2)"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          strokeDasharray="4 4"
-        />
-        <path d="M170 50 L185 62 L172 70" stroke="var(--accent-2)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-      <p
-        className="ff-achiko"
-        style={{ position: 'absolute', top: 320, left: 410, fontSize: 22, color: 'var(--accent-2)', transform: 'rotate(-8deg)', margin: 0 }}
-        aria-hidden="true"
-      >
-        certified human →
-      </p>
+      <div className="hero-deco" style={{ position: 'absolute', top: 350, left: 380 }}>
+        <svg
+          viewBox="0 0 200 100"
+          style={{ width: 140, height: 80, overflow: 'visible' }}
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            className="anim-draw-slow"
+            d="M10 50 Q 60 10 120 50 T 180 60"
+            stroke="var(--accent-2)"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeDasharray="4 4"
+          />
+          <path d="M170 50 L185 62 L172 70" stroke="var(--accent-2)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        <p
+          className="ff-achiko"
+          style={{ position: 'absolute', top: -30, left: 30, fontSize: 22, color: 'var(--accent-2)', transform: 'rotate(-8deg)', margin: 0 }}
+          aria-hidden="true"
+        >
+          certified human →
+        </p>
+      </div>
     </section>
   );
 }

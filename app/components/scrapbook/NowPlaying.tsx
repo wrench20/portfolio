@@ -7,7 +7,7 @@ export default function FloatingNowPlaying() {
   const [open, setOpen] = useState(true);
 
   return (
-    <div style={{ position: 'fixed', bottom: 24, right: 24, zIndex: 100 }}>
+    <div className="now-playing-widget">
       {open ? (
         <div className="anim-wobble" style={{ '--rot': '-3deg', transform: 'rotate(-3deg)' } as React.CSSProperties}>
           <div

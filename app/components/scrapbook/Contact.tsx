@@ -51,7 +51,7 @@ function Footer() {
         <h2
           className="ff-achiko"
           style={{
-            fontSize: 140,
+            fontSize: 'var(--fs-fin)',
             margin: '4px 0 0',
             color: 'var(--ink)',
             lineHeight: 0.85,
@@ -76,15 +76,7 @@ function Footer() {
       </div>
 
       {/* signature + wax seal */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: '1.4fr 1fr',
-          gap: 60,
-          marginTop: 50,
-          alignItems: 'center',
-        }}
-      >
+      <div className="footer-signature-grid">
         <div style={{ position: 'relative' }}>
           <p className="ff-mono" style={{ fontSize: 11, letterSpacing: 2, color: 'var(--ink-faint)', margin: 0 }}>
             SIGNED,
@@ -92,7 +84,7 @@ function Footer() {
           <p
             className="ff-achiko"
             style={{
-              fontSize: 88,
+              fontSize: 'var(--fs-signature)',
               margin: '0 0 -4px',
               color: 'var(--accent)',
               lineHeight: 0.9,
@@ -229,8 +221,7 @@ export default function V2Contact() {
   return (
     <section
       id="contact"
-      className="paper-grain"
-      style={{ position: 'relative', padding: '100px 100px 60px 160px', overflow: 'hidden' }}
+      className="paper-grain sb-section"
     >
       <SpiralBinding />
 
@@ -239,7 +230,7 @@ export default function V2Contact() {
       </p>
       <h2
         className="ff-achiko"
-        style={{ fontSize: 200, margin: '8px 0 24px', color: 'var(--ink)', lineHeight: 0.92 }}
+        style={{ fontSize: 'var(--fs-contact-heading)', margin: '8px 0 24px', color: 'var(--ink)', lineHeight: 0.92 }}
       >
         say <span style={{ color: 'var(--accent)' }}>hi!</span>
       </h2>
@@ -256,14 +247,7 @@ export default function V2Contact() {
         I&apos;m always down for a chat about a new project, freelance work, or just nerdy code stuff. Slide into any of these:
       </p>
 
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(2, 380px)',
-          gap: '24px 32px',
-          maxWidth: 900,
-        }}
-      >
+      <div className="contact-grid">
         {contactLinks.map((c, idx) => (
           <a
             key={c.k}

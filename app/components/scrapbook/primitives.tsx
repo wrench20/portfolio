@@ -162,11 +162,13 @@ export function Sparkle({
   color = 'var(--accent)',
   style = {},
   delay = 0,
+  className = '',
 }: {
   size?: number;
   color?: string;
   style?: CSSProperties;
   delay?: number;
+  className?: string;
 }) {
   const left = parseInt(String((style as Record<string, unknown>).left ?? '0'), 10) || 0;
   const top = parseInt(String((style as Record<string, unknown>).top ?? '0'), 10) || 0;
@@ -183,7 +185,7 @@ export function Sparkle({
       height={size}
       viewBox="0 0 24 24"
       fill="none"
-      className="anim-twinkle"
+      className={`anim-twinkle${className ? ` ${className}` : ''}`}
       style={{ animationDelay: `${delay}s`, ...style }}
     >
       <path
@@ -213,14 +215,16 @@ export function Doodle({
   size = 40,
   color = 'var(--accent-2)',
   style = {},
+  className = '',
 }: {
   kind?: 'heart' | 'cloud' | 'spiral';
   size?: number;
   color?: string;
   style?: CSSProperties;
+  className?: string;
 }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 40 40" fill="none" style={style}>
+    <svg width={size} height={size} viewBox="0 0 40 40" fill="none" className={className || undefined} style={style}>
       <path
         d={DOODLE_PATHS[kind]}
         stroke={color}
@@ -341,23 +345,7 @@ export function CoffeeStain({ size = 120, style = {} }: { size?: number; style?:
 
 export function SpiralBinding() {
   return (
-    <div
-      style={{
-        position: 'absolute',
-        left: 0,
-        top: 0,
-        bottom: 0,
-        width: 60,
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        paddingTop: 32,
-        gap: 38,
-        background: 'var(--binding)',
-        borderRight: '1px dashed var(--ink-dim)',
-      }}
-      aria-hidden="true"
-    >
+    <div className="spiral-binding-wrap" aria-hidden="true">
       {Array.from({ length: 30 }).map((_, i) => (
         <span
           key={i}
