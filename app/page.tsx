@@ -50,9 +50,6 @@ export default function ScrapbookPortfolio() {
       className="ff-body"
       style={{
         position: 'relative',
-        maxWidth: 1280,
-        margin: '0 auto',
-        boxShadow: '0 0 80px rgba(0,0,0,0.12)',
         background: 'var(--paper-bg)',
       }}
     >

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { CSSProperties } from 'react';
+import React, { CSSProperties, useState } from 'react';
 import Image from 'next/image';
 import {
   TebiLogo,
@@ -14,10 +14,22 @@ import {
 } from './primitives';
 import { PROFILE } from './data';
 
+const NAV_ITEMS = [
+  { label: 'home', href: '#hero' },
+  { label: 'about', href: '#about' },
+  { label: 'work', href: '#work' },
+  { label: 'stack', href: '#stack' },
+  { label: 'hire', href: '#contact' },
+];
+
 function V2Nav() {
-  const navItems = ['home', 'about', 'work', 'stack', 'hire'];
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const closeMenu = () => setMenuOpen(false);
+
   return (
-    <div className="sb-nav">
+    <div className="sb-nav" style={{ position: 'relative' }}>
+      {/* logo + wordmark */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
         <div
           className="anim-logo-glow"
@@ -40,11 +52,13 @@ function V2Nav() {
           </p>
         </div>
       </div>
+
+      {/* desktop nav links */}
       <nav aria-label="Site navigation" className="sb-nav-links">
-        {navItems.map((n, i) => (
+        {NAV_ITEMS.map(({ label, href }, i) => (
           <a
-            key={n}
-            href={`#${n === 'home' ? 'hero' : n === 'hire' ? 'contact' : n}`}
+            key={label}
+            href={href}
             className="ff-achiko"
             style={{
               fontSize: 24,
@@ -54,8 +68,35 @@ function V2Nav() {
               textDecoration: 'none',
             }}
           >
-            {n}
+            {label}
             {i === 0 && <RoughUnderline />}
+          </a>
+        ))}
+      </nav>
+
+      {/* mobile hamburger */}
+      <button
+        className="sb-menu-toggle"
+        aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+        aria-expanded={menuOpen}
+        onClick={() => setMenuOpen((o) => !o)}
+      >
+        {menuOpen ? '✕' : '☰'}
+      </button>
+
+      {/* mobile dropdown */}
+      <nav
+        aria-label="Mobile navigation"
+        className={`sb-mobile-nav${menuOpen ? ' open' : ''}`}
+      >
+        {NAV_ITEMS.map(({ label, href }, i) => (
+          <a
+            key={label}
+            href={href}
+            onClick={closeMenu}
+            style={{ color: i === 0 ? 'var(--accent)' : 'var(--ink)' }}
+          >
+            {label}
           </a>
         ))}
       </nav>

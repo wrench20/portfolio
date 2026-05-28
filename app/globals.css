@@ -319,11 +319,11 @@ a { color: inherit; }
 /* Section base padding (left extra for spiral binding on desktop) */
 .sb-section {
   position: relative;
-  padding: 100px 100px 100px 160px;
+  padding: 80px 60px 80px 100px;
   overflow: hidden;
 }
 @media (max-width: 1023px) {
-  .sb-section { padding: 72px 56px 72px 56px; }
+  .sb-section { padding: 64px 40px 64px 40px; }
 }
 @media (max-width: 639px) {
   .sb-section { padding: 48px 20px 48px 20px; }
@@ -332,14 +332,14 @@ a { color: inherit; }
 /* Hero section (taller top for nav) */
 .sb-hero {
   position: relative;
-  padding: 120px 100px 40px 160px;
+  padding: 110px 60px 40px 100px;
   overflow: hidden;
 }
 @media (max-width: 1023px) {
-  .sb-hero { padding: 100px 56px 40px 56px; }
+  .sb-hero { padding: 90px 40px 40px 40px; }
 }
 @media (max-width: 639px) {
-  .sb-hero { padding: 80px 20px 40px 20px; }
+  .sb-hero { padding: 72px 20px 40px 20px; }
 }
 
 /* Spiral binding — hidden on tablet and mobile */
@@ -445,14 +445,14 @@ a { color: inherit; }
   position: absolute;
   top: 24px;
   left: 100px;
-  right: 56px;
+  right: 60px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   z-index: 20;
 }
 @media (max-width: 1023px) {
-  .sb-nav { left: 56px; right: 56px; }
+  .sb-nav { left: 40px; right: 40px; }
 }
 @media (max-width: 639px) {
   .sb-nav { left: 20px; right: 20px; top: 16px; }
@@ -466,6 +466,60 @@ a { color: inherit; }
 }
 @media (max-width: 639px) {
   .sb-nav-links { display: none; }
+}
+
+/* Hamburger toggle — mobile only */
+.sb-menu-toggle {
+  display: none;
+  background: var(--card-bg);
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  font-size: 20px;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 3px 3px 0 var(--accent);
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+@media (max-width: 639px) {
+  .sb-menu-toggle { display: flex; }
+}
+
+/* Mobile nav drawer */
+.sb-mobile-nav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--card-bg);
+  border: 2px solid var(--ink);
+  border-top: none;
+  box-shadow: 4px 4px 0 var(--accent);
+  flex-direction: column;
+  z-index: 50;
+  margin-top: 4px;
+}
+.sb-mobile-nav.open {
+  display: flex;
+}
+.sb-mobile-nav a {
+  padding: 14px 20px;
+  font-size: 28px;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--ink-dim);
+  font-family: 'Caveat Brush', 'Caveat', cursive;
+}
+.sb-mobile-nav a:last-child {
+  border-bottom: none;
+}
+.sb-mobile-nav a:hover {
+  background: var(--page-bg);
+  color: var(--accent);
 }
 
 /* Decorative ambient floaters — hide on mobile */
