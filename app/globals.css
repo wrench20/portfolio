@@ -305,7 +305,7 @@ a { color: inherit; }
 /* Clamped font sizes */
 :root {
   --fs-name-tebi: clamp(72px, 14vw, 180px);
-  --fs-name-njeik: clamp(52px, 10vw, 130px);
+  --fs-name-njeik: clamp(72px, 10vw, 180px);
   --fs-hey: clamp(22px, 4vw, 42px);
   --fs-section-heading: clamp(48px, 8vw, 110px);
   --fs-contact-heading: clamp(64px, 14vw, 200px);
@@ -373,7 +373,7 @@ a { color: inherit; }
 .hero-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 80px;
+  gap: 60px;
   align-items: center;
   margin-top: 60px;
 }
@@ -441,8 +441,8 @@ a { color: inherit; }
   }
 }
 .otw-badge-inner {
-  width: 140px;
-  height: 140px;
+  width: 120px;
+  height: 120px;
 }
 @media (max-width: 639px) {
   .otw-badge-inner { width: 100px; height: 100px; }
