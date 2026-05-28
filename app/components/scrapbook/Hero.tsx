@@ -1,7 +1,9 @@
 'use client';
 
-import React, { CSSProperties, useState } from 'react';
+import React, { CSSProperties, useState, useRef } from 'react';
 import Image from 'next/image';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
 import {
   TebiLogo,
   Squiggle,
@@ -24,11 +26,42 @@ const NAV_ITEMS = [
 
 function V2Nav() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const navRef = useRef<HTMLDivElement>(null);
+  const tl = useRef<gsap.core.Timeline | null>(null);
 
-  const closeMenu = () => setMenuOpen(false);
+  useGSAP(
+    () => {
+      tl.current = gsap
+        .timeline({ paused: true })
+        .fromTo(
+          '.sb-mobile-nav',
+          { clipPath: 'circle(0% at calc(100% - 28px) 20px)', autoAlpha: 0 },
+          { clipPath: 'circle(150% at calc(100% - 28px) 20px)', autoAlpha: 1, duration: 0.5, ease: 'power3.inOut' }
+        )
+        .fromTo(
+          '.sb-mobile-nav a',
+          { y: 20, opacity: 0 },
+          { y: 0, opacity: 1, stagger: 0.06, duration: 0.35, ease: 'back.out(1.7)' },
+          '-=0.25'
+        );
+    },
+    { scope: navRef }
+  );
+
+  const toggle = () => {
+    const next = !menuOpen;
+    setMenuOpen(next);
+    if (next) tl.current?.play();
+    else tl.current?.reverse();
+  };
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+    tl.current?.reverse();
+  };
 
   return (
-    <div className="sb-nav" style={{ position: 'relative' }}>
+    <div ref={navRef} className="sb-nav" style={{ position: 'relative' }}>
       {/* logo + wordmark */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
         <div
@@ -79,7 +112,7 @@ function V2Nav() {
         className="sb-menu-toggle"
         aria-label={menuOpen ? 'Close menu' : 'Open menu'}
         aria-expanded={menuOpen}
-        onClick={() => setMenuOpen((o) => !o)}
+        onClick={toggle}
       >
         {menuOpen ? '✕' : '☰'}
       </button>

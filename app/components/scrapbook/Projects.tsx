@@ -24,6 +24,7 @@ export default function V2Projects() {
       <Sparkle size={22} color="var(--accent)" style={{ position: 'absolute', top: 100, right: 180 }} delay={0.2} />
       <Sparkle size={16} color="var(--accent-2)" style={{ position: 'absolute', top: 240, right: 280 }} delay={1.1} />
 
+      <div className="sb-inner">
       <p className="ff-mono" style={{ fontSize: 12, letterSpacing: 3, color: 'var(--ink-faint)', margin: 0 }}>
         ~~ chapter 02 ~~
       </p>
@@ -167,6 +168,7 @@ export default function V2Projects() {
             github
           </span>
         </a>
+      </div>
       </div>
     </section>
   );

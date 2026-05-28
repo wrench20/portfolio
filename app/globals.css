@@ -316,10 +316,10 @@ a { color: inherit; }
   --fs-event-title: clamp(36px, 5vw, 56px);
 }
 
-/* Section base padding (left extra for spiral binding on desktop) */
+/* Section base padding — symmetric so content centers visually */
 .sb-section {
   position: relative;
-  padding: 80px 60px 80px 100px;
+  padding: 80px 100px 80px 100px;
   overflow: hidden;
 }
 @media (max-width: 1023px) {
@@ -329,17 +329,25 @@ a { color: inherit; }
   .sb-section { padding: 48px 20px 48px 20px; }
 }
 
-/* Hero section (taller top for nav) */
+/* Centered content wrapper inside sections */
+.sb-inner {
+  max-width: 1300px;
+  margin: 0 auto;
+  position: relative;
+  width: 100%;
+}
+
+/* Hero section (reduced top for tighter nav spacing) */
 .sb-hero {
   position: relative;
-  padding: 110px 60px 40px 100px;
+  padding: 70px 80px 40px 80px;
   overflow: hidden;
 }
 @media (max-width: 1023px) {
-  .sb-hero { padding: 90px 40px 40px 40px; }
+  .sb-hero { padding: 60px 40px 40px 40px; }
 }
 @media (max-width: 639px) {
-  .sb-hero { padding: 72px 20px 40px 20px; }
+  .sb-hero { padding: 48px 20px 40px 20px; }
 }
 
 /* Spiral binding — hidden on tablet and mobile */
@@ -443,9 +451,9 @@ a { color: inherit; }
 /* Nav */
 .sb-nav {
   position: absolute;
-  top: 24px;
-  left: 100px;
-  right: 60px;
+  top: 16px;
+  left: 80px;
+  right: 80px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -455,7 +463,7 @@ a { color: inherit; }
   .sb-nav { left: 40px; right: 40px; }
 }
 @media (max-width: 639px) {
-  .sb-nav { left: 20px; right: 20px; top: 16px; }
+  .sb-nav { left: 20px; right: 20px; top: 12px; }
 }
 
 /* Nav links — hidden on mobile */
@@ -488,9 +496,10 @@ a { color: inherit; }
   .sb-menu-toggle { display: flex; }
 }
 
-/* Mobile nav drawer */
+/* Mobile nav drawer — visibility controlled by GSAP */
 .sb-mobile-nav {
-  display: none;
+  display: flex;
+  flex-direction: column;
   position: absolute;
   top: 100%;
   left: 0;
@@ -499,12 +508,11 @@ a { color: inherit; }
   border: 2px solid var(--ink);
   border-top: none;
   box-shadow: 4px 4px 0 var(--accent);
-  flex-direction: column;
   z-index: 50;
   margin-top: 4px;
-}
-.sb-mobile-nav.open {
-  display: flex;
+  visibility: hidden;
+  opacity: 0;
+  clip-path: circle(0% at calc(100% - 28px) 20px);
 }
 .sb-mobile-nav a {
   padding: 14px 20px;
@@ -591,8 +599,8 @@ a { color: inherit; }
 /* Event strip bleed margins */
 .event-strip-bleed {
   position: relative;
-  margin-left: -160px;
-  margin-right: -100px;
+  margin-left: -200px;
+  margin-right: -200px;
   margin-top: 6px;
   overflow: hidden;
   mask-image: linear-gradient(to right, transparent 0, #000 60px, #000 calc(100% - 60px), transparent 100%);

@@ -15,6 +15,7 @@ export default function V2Experience() {
     >
       <SpiralBinding />
 
+      <div className="sb-inner">
       <p className="ff-mono" style={{ fontSize: 12, letterSpacing: 3, color: 'var(--ink-faint)', margin: 0 }}>
         ~~ chapter 04 ~~
       </p>
@@ -111,6 +112,8 @@ export default function V2Experience() {
             </div>
           );
         })}
+      </div>
+
       </div>
 
       <Doodle kind="cloud" size={32} color="var(--accent)" style={{ position: 'absolute', top: 200, right: 100, transform: 'rotate(15deg)' }} />

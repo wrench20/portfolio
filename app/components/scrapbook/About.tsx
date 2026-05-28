@@ -145,6 +145,7 @@ export default function V2About() {
       <Sparkle size={18} color="var(--accent)" style={{ position: 'absolute', top: 80, right: 240 }} delay={0.4} />
       <Doodle kind="cloud" size={50} color="#9d95ff" style={{ position: 'absolute', top: 60, right: 110, transform: 'rotate(8deg)' }} />
 
+      <div className="sb-inner">
       <p className="ff-mono" style={{ fontSize: 12, letterSpacing: 3, color: 'var(--ink-faint)', margin: 0 }}>
         ~~ chapter 01 ~~
       </p>
@@ -238,6 +239,7 @@ export default function V2About() {
             </p>
           </div>
         ))}
+      </div>
       </div>
 
       <EventStrip />

@@ -15,6 +15,7 @@ export default function V2Stack() {
     >
       <SpiralBinding />
 
+      <div className="sb-inner">
       <p className="ff-mono" style={{ fontSize: 12, letterSpacing: 3, color: 'var(--ink-faint)', margin: 0 }}>
         ~~ chapter 03 ~~
       </p>
@@ -92,6 +93,8 @@ export default function V2Stack() {
             </span>
           );
         })}
+      </div>
+
       </div>
 
       {/* sticky note */}

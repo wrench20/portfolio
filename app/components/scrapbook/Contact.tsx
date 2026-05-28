@@ -225,6 +225,7 @@ export default function V2Contact() {
     >
       <SpiralBinding />
 
+      <div className="sb-inner">
       <p className="ff-mono" style={{ fontSize: 12, letterSpacing: 3, color: 'var(--ink-faint)', margin: 0 }}>
         ~~ last page ~~
       </p>
@@ -287,6 +288,9 @@ export default function V2Contact() {
         ))}
       </div>
 
+      <Footer />
+      </div>
+
       {/* postage stamp */}
       <div
         className="anim-wobble"
@@ -325,8 +329,6 @@ export default function V2Contact() {
 
       <Sparkle size={20} color="var(--accent)" style={{ position: 'absolute', top: 320, right: 280 }} delay={0.5} />
       <Sparkle size={16} color="var(--accent-2)" style={{ position: 'absolute', top: 480, right: 60 }} delay={1.2} />
-
-      <Footer />
     </section>
   );
 }
